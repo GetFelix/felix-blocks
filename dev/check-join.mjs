@@ -1,7 +1,7 @@
 // Joins the world `demo` (or BLOCKS_WORLD) through the gateway the way the game will, and checks what the game
 // relies on: a player the world is open to is in, anyone else and any other world is refused, and a chunk key can be
 // written conditionally, read back with its version, refused when its version is stale, and seen by a second
-// player's watch.
+// player's watch. Chat read from the start of the log holds every message.
 // Usage: [BLOCKS_WORLD=name] node dev/check-join.mjs [gateway url] [idp url]. The stack must be up (dev/up.sh). A
 // world made with blocks-tool must be open to both ana and ben.
 import assert from 'node:assert/strict';
@@ -164,6 +164,23 @@ await check('a chunk is written conditionally, read with its version and refused
   );
   assert.equal(change.cache, 'chunks');
   ana.close();
+  ben.close();
+});
+
+await check('the chat history read from offset 0 holds every message', async () => {
+  const { session: ana } = await join('ana', WORLD);
+  const sent = [0, 1, 2].map((i) => `${KEY} ${i}`);
+  for (const text of sent) {
+    const answer = await request(ana, { type: 'publish', stream: 'chat', payload: b64(text), ack: true }, 'ack');
+    assert.equal(answer.type, 'ack', JSON.stringify(answer));
+  }
+  ana.close();
+  const { session: ben } = await join('ben', WORLD);
+  ben.send({ type: 'subscribe', stream: 'chat', from: 0 });
+  // The gateway stamps each record with its sender, around the bytes sent.
+  for (const text of sent) {
+    await ben.next((m) => m.type === 'event' && Buffer.from(m.payload, 'base64').includes(text), `message "${text}"`);
+  }
   ben.close();
 });
 

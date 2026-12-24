@@ -89,8 +89,9 @@ cd felix-blocks-compose-v0.1.0
 ./up.sh
 ```
 
-`./up.sh` starts Felix 0.6.2, its control plane, a stand-in sign-in provider and felix-gateway
-0.8.0 from the published images, and waits until they are ready. Then make a world, sign in as its
+`./up.sh` starts Felix, its control plane, a stand-in sign-in provider and felix-gateway from the
+published images, and waits until they are ready. A release's download runs the versions that
+release was built for, which its `compose.yml` names; v0.1.0 runs Felix 0.6. Then make a world, sign in as its
 owner and open the game on it:
 
 ```bash
@@ -200,7 +201,7 @@ and checks that the block and the terrain are still there and that the page open
 
 `dev/up.sh` starts Felix on your machine: a broker, the control plane, a
 stand-in sign-in provider and [felix-gateway](https://github.com/GetFelix/felix-gateway)
-0.8.0, the first gateway that relays conditional cache writes. It needs Docker
+0.11.1. It needs Docker
 or Podman with Compose v2 (or podman-compose 1.4 or later), Node 22 for the
 check, and these ports free on localhost: 5000/udp, 8080, 8443, 8787 and 9400.
 It also creates one world, `demo`, that the players `ana` and `ben` may join.
