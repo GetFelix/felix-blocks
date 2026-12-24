@@ -96,7 +96,8 @@ services:
         condition: service_started
 
   gateway:
-    # 0.11.0 is built for Felix 0.8; an older gateway cannot connect to a 0.8 broker.
+    # An older gateway cannot connect to a 0.8 broker. 0.11.0 connects, but its preview client loses the first batch
+    # of a subscription from the start of a log: move to the next release once it is out.
     image: ghcr.io/getfelix/felix-gateway:0.11.0
     environment:
       GATEWAY_SCOPE_FILE: /etc/felix-gateway/scope.toml

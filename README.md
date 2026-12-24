@@ -89,8 +89,9 @@ cd felix-blocks-compose-v0.1.0
 ./up.sh
 ```
 
-`./up.sh` starts Felix 0.8.0, its control plane, a stand-in sign-in provider and felix-gateway
-0.11.0 from the published images, and waits until they are ready. Then make a world, sign in as its
+`./up.sh` starts Felix, its control plane, a stand-in sign-in provider and felix-gateway from the
+published images, and waits until they are ready. A release's download runs the versions that
+release was built for, which its `compose.yml` names; v0.1.0 runs Felix 0.6. Then make a world, sign in as its
 owner and open the game on it:
 
 ```bash
