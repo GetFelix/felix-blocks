@@ -1,0 +1,17 @@
+name: tmp lockfile
+on:
+  push:
+    branches: [felix/use-0.8.0]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - run: cargo metadata --format-version 1 > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lock
+          path: Cargo.lock
