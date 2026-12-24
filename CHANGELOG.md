@@ -9,7 +9,7 @@
   `blocks-tool` needs a Felix 0.8 broker.
 
 ### Documentation
-Status badges in the README.
+- Status badges in the README.
 
 ## [0.1.0] - 2026-11-02
 
