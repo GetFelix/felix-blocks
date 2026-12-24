@@ -49,15 +49,15 @@ the [GitHub CLI](https://cli.github.com/) (`gh`) or `curl`. Each file has a
 ### Play in your browser, with no Felix
 
 ```bash
-gh release download v0.1.0 -R GetFelix/felix-blocks -p 'felix-blocks-web-v0.1.0.tar.gz*'
-shasum -a 256 -c felix-blocks-web-v0.1.0.tar.gz.sha256
-tar xzf felix-blocks-web-v0.1.0.tar.gz
-cd felix-blocks-web-v0.1.0
+gh release download v0.2.0 -R GetFelix/felix-blocks -p 'felix-blocks-web-v0.2.0.tar.gz*'
+shasum -a 256 -c felix-blocks-web-v0.2.0.tar.gz.sha256
+tar xzf felix-blocks-web-v0.2.0.tar.gz
+cd felix-blocks-web-v0.2.0
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Without `gh`, download any release file, and its `.sha256`, with
-`curl -LO https://github.com/GetFelix/felix-blocks/releases/download/v0.1.0/<file name>`.
+`curl -LO https://github.com/GetFelix/felix-blocks/releases/download/v0.2.0/<file name>`.
 
 Then open these in a browser:
 
@@ -80,18 +80,18 @@ server above still running. In another terminal, set `PLATFORM` to `linux-x86_64
 
 ```bash
 PLATFORM=macos-arm64
-gh release download v0.1.0 -R GetFelix/felix-blocks \
-  -p 'felix-blocks-compose-v0.1.0.tar.gz*' -p "blocks-tool-v0.1.0-${PLATFORM}.tar.gz*"
+gh release download v0.2.0 -R GetFelix/felix-blocks \
+  -p 'felix-blocks-compose-v0.2.0.tar.gz*' -p "blocks-tool-v0.2.0-${PLATFORM}.tar.gz*"
 for f in *.sha256; do shasum -a 256 -c "$f"; done
-tar xzf felix-blocks-compose-v0.1.0.tar.gz
-tar xzf "blocks-tool-v0.1.0-${PLATFORM}.tar.gz"
-cd felix-blocks-compose-v0.1.0
+tar xzf felix-blocks-compose-v0.2.0.tar.gz
+tar xzf "blocks-tool-v0.2.0-${PLATFORM}.tar.gz"
+cd felix-blocks-compose-v0.2.0
 ./up.sh
 ```
 
 `./up.sh` starts Felix, its control plane, a stand-in sign-in provider and felix-gateway from the
 published images, and waits until they are ready. A release's download runs the versions that
-release was built for, which its `compose.yml` names; v0.1.0 runs Felix 0.6. Then make a world, sign in as its
+release was built for, which its `compose.yml` names; v0.2.0 runs Felix 0.8.1. Then make a world, sign in as its
 owner and open the game on it:
 
 ```bash
@@ -99,7 +99,7 @@ export BLOCKS_ISSUER=http://127.0.0.1:9400 \
   BLOCKS_FELIX_TOKEN_FILE=state/admin.token \
   BLOCKS_FELIX_DATA_TOKEN_FILE=state/admin-data.token \
   BLOCKS_FELIX_CA_FILE=state/broker-cert.pem
-"../blocks-tool-v0.1.0-${PLATFORM}/blocks-tool" create play --owner ana --seed 7
+"../blocks-tool-v0.2.0-${PLATFORM}/blocks-tool" create play --owner ana --seed 7
 TOKEN=$(curl -s 'http://127.0.0.1:9400/token?sub=ana&aud=felix-blocks' \
   | python3 -c 'import json, sys; print(json.load(sys.stdin)["id_token"])')
 echo "http://localhost:8000/play.html?gateway=ws://127.0.0.1:8787/ws&world=play&token=$TOKEN"
