@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Changed
+- Built on Felix 0.8.1: `blocks-tool`'s `felix-client` pin and the dev stack's images, with felix-gateway 0.11.1. A 0.8
+  `blocks-tool` needs a Felix 0.8 broker.
+
+### Documentation
+- Status badges in the README.
+
 ## [0.1.0] - 2026-11-02
 
 The first release. You can walk around a generated voxel world in the browser, dig and place blocks, and keep the
