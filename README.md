@@ -201,7 +201,7 @@ and checks that the block and the terrain are still there and that the page open
 
 `dev/up.sh` starts Felix on your machine: a broker, the control plane, a
 stand-in sign-in provider and [felix-gateway](https://github.com/GetFelix/felix-gateway)
-0.11.0. It needs Docker
+0.11.1. It needs Docker
 or Podman with Compose v2 (or podman-compose 1.4 or later), Node 22 for the
 check, and these ports free on localhost: 5000/udp, 8080, 8443, 8787 and 9400.
 It also creates one world, `demo`, that the players `ana` and `ben` may join.
