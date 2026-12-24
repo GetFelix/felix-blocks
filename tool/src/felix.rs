@@ -5,12 +5,12 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use anyhow::{Context, Result};
-use felix_client::{ClientConfig, ClusterClient};
+use felix_client::{Client, ClientConfig};
 
 use crate::cli::FelixArgs;
 
 /// Connects as the tenant's administrator.
-pub(crate) async fn connect(args: &FelixArgs, token: &str) -> Result<ClusterClient> {
+pub(crate) async fn connect(args: &FelixArgs, token: &str) -> Result<Client> {
     let roots = args
         .ca_file
         .as_ref()
@@ -26,7 +26,7 @@ pub(crate) async fn connect(args: &FelixArgs, token: &str) -> Result<ClusterClie
         .await
         .with_context(|| format!("resolve {}", args.broker))?
         .collect();
-    ClusterClient::connect(&seeds, &args.server_name, config)
+    Client::connect(&seeds, &args.server_name, config)
         .await
         .with_context(|| format!("connect to the broker at {}", args.broker))
 }
